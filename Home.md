@@ -1,0 +1,1 @@
+This is a simple project on making a Restaurant Management System.
