@@ -1,1 +1,7 @@
-Some server stuff
+# Dependencies
+
+# Setup
+
+# Configuration
+
+# APIs
