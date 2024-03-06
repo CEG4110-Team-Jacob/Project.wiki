@@ -7,4 +7,9 @@
 
 # Configuration
 
+Create a file `src/main/resources/application.properties`
+This has configuration based off of (Spring)[https://docs.spring.io/spring-boot/docs/current/reference/html/application-properties.html]
+- `server.port` the port to host on (default 8080).
+
+
 # APIs
