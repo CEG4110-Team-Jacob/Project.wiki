@@ -4,6 +4,17 @@
 
 # Setup
 
+Install Java 21 from [Oracle](https://www.oracle.com/java/technologies/downloads/) based on your OS.
+
+Install the Database you want to use [MySQL](https://dev.mysql.com/downloads/) and the connector [MySQL Connector](https://dev.mysql.com/downloads/connector/j/).
+
+Set up the database configuration from [here](../Database)
+
+Setup the configuration file as outlined in [configuration](#Configuration)
+
+To run the application, execute the command `./gradlew bootRun`
+
+
 # Configuration
 
 Create a file `src/main/resources/application.properties`
