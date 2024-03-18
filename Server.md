@@ -1,4 +1,5 @@
 # Initial Dependencies
+
 - [Java 21](https://www.oracle.com/java/technologies/javase/jdk21-archive-downloads.html)
 - [Database](../Database)
 
@@ -14,16 +15,92 @@ Setup the configuration file as outlined in [configuration](#Configuration)
 
 To run the application, execute the command `./gradlew bootRun`
 
-
 # Configuration
 
 Create a file `src/main/resources/application.properties`
-This has configuration based off of [Spring](https://docs.spring.io/spring-boot/docs/current/reference/html/application-properties.html).  An example configuration exists in `src/main/resources/application.example.properties`.
-- `server.port` the port to host on (default 8080).
-- `spring.jpa.hibernate.ddl-auto` is how the program will manage the database during setup and shutdown.  [Docs](https://docs.spring.io/spring-boot/docs/1.1.0.M1/reference/html/howto-database-initialization.html)
-- `spring.datasource.url` is where the database is stored via HTTP.  [Docs](https://docs.spring.io/spring-boot/docs/2.1.x/reference/html/howto-data-access.html)
-- `spring.datasource.driver-class-name` is the driver for the database.  [Docs](https://docs.spring.io/spring-boot/docs/1.3.0.M2/reference/html/boot-features-sql.html)
+This has configuration based off of [Spring](https://docs.spring.io/spring-boot/docs/current/reference/html/application-properties.html). An example configuration exists in `src/main/resources/application.example.properties`.
 
-For unit and integration tests, create a file `src/test/resources/application.properties`.  This has similar configuration, but with a different database that is in memory.
+- `server.port` the port to host on (default 8080).
+- `spring.jpa.hibernate.ddl-auto` is how the program will manage the database during setup and shutdown. [Docs](https://docs.spring.io/spring-boot/docs/1.1.0.M1/reference/html/howto-database-initialization.html)
+- `spring.datasource.url` is where the database is stored via HTTP. [Docs](https://docs.spring.io/spring-boot/docs/2.1.x/reference/html/howto-data-access.html)
+- `spring.datasource.driver-class-name` is the driver for the database. [Docs](https://docs.spring.io/spring-boot/docs/1.3.0.M2/reference/html/boot-features-sql.html)
+
+For unit and integration tests, create a file `src/test/resources/application.properties`. This has similar configuration, but with a different database that is in memory.
 
 # APIs
+
+All APIs are in JSON format and can be accessed by managers. All, except for login, require a query with a token `t`.
+
+## General
+
+GET `login`: logs into the server.
+
+- Takes query `uname` for the username
+- Takes query `passwd` for the password
+- Returns a String for the token.
+
+GET `logout`: logs out of the server.
+
+## Worker
+
+GET `waiter/order`: gets all the orders for the waiter.
+
+- Returns `{ orders: [WorkerOrder] }`. [WorkerOrder](#workerorders)
+
+GET `waiter/items`: gets all the items on the menu.
+
+- Returns `{items: [ Item ]}`. [Item](#items)
+
+POST `waiter/addOrder`: adds an order to be cooked.
+
+- Takes a body of `{ items: [ int ] }`, where each int is the id of the item on the menu.
+- Returns int `orderId`.
+
+POST `waiter/completeOrder`: marks an order as complete.
+
+- Takes a body of `int`, which is the orderId to complete.
+- Returns Nothing.
+
+POST `waiter/cancelOrder`: marks an order as canceled.
+
+- Takes a body of `int`, which is the orderId to cancel.
+- Returns nothing.
+
+# Data
+
+#### WorkerOrders
+
+[Items](#items), [Status](#status)
+
+```json
+{
+    "id": int,
+    "items": [Items],
+    "timeOrdered": Date (or int),
+    "status": Status,
+    "totalPrice": int
+}
+```
+
+#### Items
+
+[ItemType](#itemtype)
+
+```json
+{
+    "id": int,
+    "name": String,
+    "description": String,
+    "type": ItemType,
+    "price": int (in cents),
+    "inStock": boolean
+}
+```
+
+#### Status
+
+Cooked, Ordered, InProgress, Delivered, Canceled
+
+#### ItemType
+
+Food, Beverage
