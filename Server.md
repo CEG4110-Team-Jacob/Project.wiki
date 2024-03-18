@@ -84,6 +84,20 @@ POST `cook/itemDepleted` marks an item as not in stock.
 
 POST `cook/itemRestocked` marks an item as in stock.
 
+## Manager
+
+GET `manager/items` gets all the items.
+
+- Returns `{ items: [Item]}`. [Item](#items)
+
+POST `manager/createWorker` creates a new worker.
+
+- Body: [Worker](#postcreateworker)
+
+POST `manager/addItem` creates a new item.
+
+- Body: [Item](#postadditem)
+
 # Data
 
 ### WorkerOrders
@@ -110,6 +124,34 @@ POST `cook/itemRestocked` marks an item as in stock.
 	"timeOrdered": ["long"],
 	"status": "Status",
 	"id": "int"
+}
+```
+
+### PostCreateWorker
+
+```json
+{
+	"firstName": "String",
+	"lastName": "String",
+    "age": "int",
+    "job": "Job",
+    "username": "String",
+    "password": "String",
+    "tableIds": { ["int"] }
+}
+```
+
+### PostAddItem
+
+[ItemType](#itemtype)
+
+```json
+{
+    "name": "String",
+    "description": "String",
+    "price": "int", // in cents
+    "inStock": "boolean",
+    "type:" "ItemType"
 }
 ```
 
