@@ -74,11 +74,11 @@ POST `waiter/cancelOrder`: marks an order as canceled.
 
 ```json
 {
-    "id": int,
-    "items": [Items],
-    "timeOrdered": Date (or int),
-    "status": Status,
-    "totalPrice": int
+	"id": "int",
+	"items": ["Items"],
+	"timeOrdered": "Date (or int)",
+	"status": "Status",
+	"totalPrice": "int"
 }
 ```
 
@@ -88,12 +88,12 @@ POST `waiter/cancelOrder`: marks an order as canceled.
 
 ```json
 {
-    "id": int,
-    "name": String,
-    "description": String,
-    "type": ItemType,
-    "price": int (in cents),
-    "inStock": boolean
+	"id": "int",
+	"name": "String",
+	"description": "String",
+	"type": "ItemType",
+	"price": "int (in cents)",
+	"inStock": "boolean"
 }
 ```
 
