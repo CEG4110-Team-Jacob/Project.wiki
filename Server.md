@@ -66,9 +66,27 @@ POST `waiter/cancelOrder`: marks an order as canceled.
 - Takes a body of `int`, which is the orderId to cancel.
 - Returns nothing.
 
+## Cook
+
+GET `cook/items`: gets all the items on the menu.
+
+- Returns `{ items: [ Item ] }`. [Item](#items)
+
+GET `cook/getOrders`: gets all the orders to cook.
+
+- Returns `{ orders: [ Order ] }`. [Order](#cookorders)
+
+POST `cook/cookingOrder`: marks an order as InProgress.
+
+POST `cook/completeOrder` marks an order as Cooked.
+
+POST `cook/itemDepleted` marks an item as not in stock.
+
+POST `cook/itemRestocked` marks an item as in stock.
+
 # Data
 
-#### WorkerOrders
+### WorkerOrders
 
 [Items](#items), [Status](#status)
 
@@ -76,13 +94,26 @@ POST `waiter/cancelOrder`: marks an order as canceled.
 {
 	"id": "int",
 	"items": ["Items"],
-	"timeOrdered": "Date (or int)",
+	"timeOrdered": "Date (or long)",
 	"status": "Status",
 	"totalPrice": "int"
 }
 ```
 
-#### Items
+### CookOrders
+
+[Items](#items), [Status](#status)
+
+```json
+{
+	"items": ["Items"],
+	"timeOrdered": ["long"],
+	"status": "Status",
+	"id": "int"
+}
+```
+
+### Items
 
 [ItemType](#itemtype)
 
@@ -97,10 +128,10 @@ POST `waiter/cancelOrder`: marks an order as canceled.
 }
 ```
 
-#### Status
+### Status
 
 Cooked, Ordered, InProgress, Delivered, Canceled
 
-#### ItemType
+### ItemType
 
 Food, Beverage
