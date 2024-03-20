@@ -41,6 +41,10 @@ GET `login`: logs into the server.
 
 GET `logout`: logs out of the server.
 
+GET `getJob`: gets the worker's job.
+
+- Returns [Job](#job)
+
 ## Worker
 
 GET `waiter/order`: gets all the orders for the waiter.
@@ -177,3 +181,7 @@ Cooked, Ordered, InProgress, Delivered, Canceled
 ### ItemType
 
 Food, Beverage
+
+### Job
+
+Waiter, Host, Cook, Manager
