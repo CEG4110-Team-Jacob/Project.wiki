@@ -41,7 +41,7 @@ GET `login`: logs into the server.
 
 GET `logout`: logs out of the server.
 
-GET `getJob`: gets the worker's job.
+GET `getDetails`: gets the worker's details.
 
 - Returns [Job](#job)
 
@@ -110,11 +110,11 @@ POST `manager/addItem` creates a new item.
 
 ```json
 {
-	"id": "int",
-	"items": ["Items"],
-	"timeOrdered": "Date (or long)",
-	"status": "Status",
-	"totalPrice": "int"
+  "id": "int",
+  "items": ["Items"],
+  "timeOrdered": "Date (or long)",
+  "status": "Status",
+  "totalPrice": "int"
 }
 ```
 
@@ -124,10 +124,10 @@ POST `manager/addItem` creates a new item.
 
 ```json
 {
-	"items": ["Items"],
-	"timeOrdered": ["long"],
-	"status": "Status",
-	"id": "int"
+  "items": ["Items"],
+  "timeOrdered": ["long"],
+  "status": "Status",
+  "id": "int"
 }
 ```
 
@@ -153,7 +153,7 @@ POST `manager/addItem` creates a new item.
 {
     "name": "String",
     "description": "String",
-    "price": "int", // in cents
+    "price": "int (in cents)",
     "inStock": "boolean",
     "type:" "ItemType"
 }
@@ -165,12 +165,26 @@ POST `manager/addItem` creates a new item.
 
 ```json
 {
-	"id": "int",
-	"name": "String",
-	"description": "String",
-	"type": "ItemType",
-	"price": "int (in cents)",
-	"inStock": "boolean"
+  "id": "int",
+  "name": "String",
+  "description": "String",
+  "type": "ItemType",
+  "price": "int (in cents)",
+  "inStock": "boolean"
+}
+```
+
+### WorkerDetails
+
+[Job](#job)
+
+```json
+{
+  "id": "int",
+  "firstName": "String",
+  "lastName": "String",
+  "age": "int",
+  "job": "Job"
 }
 ```
 
