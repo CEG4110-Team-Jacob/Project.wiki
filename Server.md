@@ -43,7 +43,7 @@ GET `logout`: logs out of the server.
 
 GET `getDetails`: gets the worker's details.
 
-- Returns [Job](#job)
+- Returns [WorkerDetails](#workerdetails)
 
 ## Worker
 
