@@ -45,7 +45,7 @@ GET `getDetails`: gets the worker's details.
 
 - Returns [WorkerDetails](#workerdetails)
 
-## Worker
+## Waiter
 
 GET `waiter/order`: gets all the orders for the waiter.
 
