@@ -57,7 +57,7 @@ GET `waiter/items`: gets all the items on the menu.
 
 POST `waiter/addOrder`: adds an order to be cooked.
 
-- Takes a body of `{ items: [ int ] }`, where each int is the id of the item on the menu.
+- Takes a body of `{ items: [ int ], table: int }`, where each int is the id of the item on the menu.
 - Returns int `orderId`.
 
 POST `waiter/completeOrder`: marks an order as complete.
