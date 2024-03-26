@@ -55,6 +55,10 @@ GET `waiter/items`: gets all the items on the menu.
 
 - Returns `{items: [ Item ]}`. [Item](#items)
 
+GET `waiter/tables`: gets all the tables in the restaurant.
+
+- Returns `{ tables: [ Table ]}`. [Table](#tables)
+
 POST `waiter/addOrder`: adds an order to be cooked.
 
 - Takes a body of `{ items: [ int ], table: int }`, where each int is the id of the item on the menu.
@@ -171,6 +175,21 @@ POST `manager/addItem` creates a new item.
   "type": "ItemType",
   "price": "int (in cents)",
   "inStock": "boolean"
+}
+```
+
+### Tables
+
+```json
+{
+  "id": "int",
+  "number": "number",
+  "waiter": {
+    "firstName": "String",
+    "lastName": "String"
+  },
+  "isOccupied": "boolean",
+  "numSeats": "int"
 }
 ```
 
