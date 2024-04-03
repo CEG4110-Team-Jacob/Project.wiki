@@ -45,15 +45,15 @@ GET `getDetails`: gets the worker's details.
 
 - Returns [WorkerDetails](#workerdetails)
 
+GET `items`: Gets the items on the menu.
+
+- Returns `{ items: [Item] }` [Item](#items)
+
 ## Waiter
 
 GET `waiter/order`: gets all the orders for the waiter.
 
 - Returns `{ orders: [WorkerOrder] }`. [WorkerOrder](#workerorders)
-
-GET `waiter/items`: gets all the items on the menu.
-
-- Returns `{items: [ Item ]}`. [Item](#items)
 
 GET `waiter/tables`: gets all the tables in the restaurant.
 
@@ -61,32 +61,34 @@ GET `waiter/tables`: gets all the tables in the restaurant.
 
 POST `waiter/addOrder`: adds an order to be cooked.
 
-- Takes a body of `{ items: [ int ], table: int }`, where each int is the id of the item on the menu.
+- Takes a body of `{ items: [ int ], tableId: int }`, where each int is the id of the item on the menu.
 - Returns int `orderId`.
 
-POST `waiter/completeOrder`: marks an order as complete.
+POST `waiter/completeOrder`: marks an order as delivered.
 
 - Takes a body of `int`, which is the orderId to complete.
-- Returns Nothing.
+- Returns Boolean.
+
+POST `waiter/orderDone`: marks an order as completed.
+
+- Takes a body of `int`, which is the orderId to complete.
+- Returns Boolean.
 
 POST `waiter/cancelOrder`: marks an order as canceled.
 
 - Takes a body of `int`, which is the orderId to cancel.
-- Returns nothing.
+- Returns Boolean.
 
 ## Cook
-
-GET `cook/items`: gets all the items on the menu.
-
-- Returns `{ items: [ Item ] }`. [Item](#items)
 
 GET `cook/getOrders`: gets all the orders to cook.
 
 - Returns `{ orders: [ Order ] }`. [Order](#cookorders)
 
-POST `cook/cookingOrder`: marks an order as InProgress.
+POST `cook/setStatus`: sets the status of the order (Only Cooked, InProgress, and Ordered).
 
-POST `cook/completeOrder` marks an order as Cooked.
+- Takes a body of [`Status`](#status)
+- Returns Boolean
 
 POST `cook/itemDepleted` marks an item as not in stock.
 
@@ -94,17 +96,34 @@ POST `cook/itemRestocked` marks an item as in stock.
 
 ## Manager
 
-GET `manager/items` gets all the items.
-
-- Returns `{ items: [Item]}`. [Item](#items)
-
 POST `manager/createWorker` creates a new worker.
 
 - Body: [Worker](#postcreateworker)
 
+POST `manager/deleteWorker` deletes a worker.
+
+- Body: Integer for worker's id.
+
 POST `manager/addItem` creates a new item.
 
 - Body: [Item](#postadditem)
+
+POST `manager/deleteItem` deletes an item.
+
+- Body: Integer for item's id.
+- Returns boolean
+
+POST `manager/changeItem` changes an item's values.
+
+- Body: `{ id: int, details: item}`. [Item](#postadditem)
+
+POST `manager/setTable` sets a table's information.
+
+- Body: [Table](#posttable)
+
+GET `manager/workers` gets all the workers.
+
+- Returns `{ workers: [Worker] }. [Worker](#workerdetails)
 
 # Data
 
@@ -186,10 +205,27 @@ POST `manager/addItem` creates a new item.
   "number": "number",
   "waiter": {
     "firstName": "String",
-    "lastName": "String"
+    "lastName": "String",
+    "id": "int"
   },
   "isOccupied": "boolean",
-  "numSeats": "int"
+  "numSeats": "int",
+  "x": "int",
+  "y": "int"
+}
+```
+
+### PostTable
+
+```json
+{
+  "x": "int",
+  "y": "int",
+  "waiter": "int",
+  "number": "int",
+  "numSeats": "int",
+  "isOccupied": "boolean",
+  "isActive": "boolean"
 }
 ```
 
@@ -209,7 +245,7 @@ POST `manager/addItem` creates a new item.
 
 ### Status
 
-Cooked, Ordered, InProgress, Delivered, Canceled
+Cooked, Ordered, InProgress, Delivered, Completed, Canceled
 
 ### ItemType
 
