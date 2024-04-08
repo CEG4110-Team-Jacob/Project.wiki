@@ -125,6 +125,20 @@ GET `manager/workers` gets all the workers.
 
 - Returns `{ workers: [Worker] }. [Worker](#workerdetails)
 
+# Websockets
+
+Websocket Endpoint: `/websocket`
+
+## Broker Topic
+
+`/message/{worker_id}`: Fires whenever a manager sends a message to a worker with id `worker_id`.
+
+- Returns a String in the form of `{manager} said: {message}`.
+
+`/order/{waiter_id}`: For waiters. Fires whenever an order that the waiter has placed is done.
+
+- Returns a String in the form of `{order_id} {table_number}`.
+
 # Data
 
 ### WorkerOrders
