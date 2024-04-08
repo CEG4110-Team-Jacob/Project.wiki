@@ -129,7 +129,9 @@ GET `manager/workers` gets all the workers.
 
 Websocket Endpoint: `/websocket`
 
-## Broker Topic
+To subscribe to a websocket, connect to `/websocket` and subscribe to `/{broker}/{path}`.
+
+## Broker: Topic
 
 `/message/{worker_id}`: Fires whenever a manager sends a message to a worker with id `worker_id`.
 
