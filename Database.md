@@ -29,3 +29,18 @@ AND, OR, NOT, LIKE
 By default order by sorts elements in ascending order so AESC is not strictly necessary, however to order by descending order DESC is necessary.
 
 For more specific SQL Queries such as those that use JOIN see [here](https://learn.microsoft.com/en-us/sql/sql-server/?view=sql-server-ver16)
+
+# Insertions
+To perform insertions into the database use the following syntax:
+
+INSERT INTO [TABLE_NAME], (COLUMN1, COLUMN2, ... ) VALUES (VALUE1, VALUE2, ...);
+
+To perform multiple insertions use similar syntax as follows:
+
+INSERT INTO [TABLE_NAME], (COLUMN1, COLUMN2, ... ) VALUES (VALUE1, VALUE2, ...), (VALUE3, VALUE4, ...), ... ;
+
+Notes:
+
+the values must coincide with the listed columns for example you cant insert more values than there are columns nor can you insert a string value into a column that accepts all integers.
+
+some columns have a constraints such that they cannot be null meaning an insertion cannot omit these columns.
