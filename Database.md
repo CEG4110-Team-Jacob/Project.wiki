@@ -30,7 +30,7 @@ By default order by sorts elements in ascending order so AESC is not strictly ne
 
 For more specific SQL Queries such as those that use JOIN see [here](https://learn.microsoft.com/en-us/sql/sql-server/?view=sql-server-ver16)
 
-# Insertions
+# Item Additions
 To perform insertions into the database use the following syntax:
 
 INSERT INTO [TABLE_NAME], (COLUMN1, COLUMN2, ... ) VALUES (VALUE1, VALUE2, ...);
@@ -44,3 +44,13 @@ Notes:
 the values must coincide with the listed columns for example you cant insert more values than there are columns nor can you insert a string value into a column that accepts all integers.
 
 some columns have a constraints such that they cannot be null meaning an insertion cannot omit these columns.
+
+# Item Removals
+
+To remove items from a database use the following syntax:
+
+DELETE FROM [TABLE] WHERE [BOOLEAN STATEMENT];
+
+Notes:
+
+the omission of the conditional statement results in the removal of all items from the table.
