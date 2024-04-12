@@ -1,19 +1,19 @@
 # Queries
 To perform directly through the following syntax:
 
-SELECT [COLUMN1, COLUMN2... OR * for ALL Columns] FROM [TABLE_NAME];
+* SELECT [COLUMN1, COLUMN2... OR * for ALL Columns] FROM [TABLE_NAME];
 
 To select for specific criteria use the following syntax
 
-SELECT [COLUMN1, COLUMN2... OR * for ALL Columns] FROM [TABLE_NAME] WHERE [BOOLEAN STATEMENT*];
+* SELECT [COLUMN1, COLUMN2... OR * for ALL Columns] FROM [TABLE_NAME] WHERE [BOOLEAN STATEMENT*];
 
 To group by a specific criteria use the following syntax
 
-SELECT [COLUMN1, COLUMN2... OR * for ALL Columns] FROM [TABLE_NAME] GROUP BY [COLUMN];
+* SELECT [COLUMN1, COLUMN2... OR * for ALL Columns] FROM [TABLE_NAME] GROUP BY [COLUMN];
 
 To order the query results in ascending or descending order use the following syntax:
 
-SELECT [COLUMN1, COLUMN2... OR * for ALL Columns] FROM [TABLE_NAME] ORDER BY [COLUMN] AESC/DESC*
+* SELECT [COLUMN1, COLUMN2... OR * for ALL Columns] FROM [TABLE_NAME] ORDER BY [COLUMN] AESC/DESC*
 
 NOTES:
 These queries are not mutually exclusive from one another and can be combined to create more specific queries.
