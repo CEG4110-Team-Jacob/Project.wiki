@@ -54,3 +54,5 @@ DELETE FROM [TABLE] WHERE [BOOLEAN STATEMENT];
 Notes:
 
 the omission of the conditional statement results in the removal of all items from the table.
+
+#Database Setup
